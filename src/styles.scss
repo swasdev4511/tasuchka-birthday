@@ -168,3 +168,24 @@ router-outlet + * {
     font-size: 1.02rem;
   }
 }
+
+/* Hearts backdrop drift (global so the component can reference it with !important) */
+@keyframes heart-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-10deg);
+  }
+  15% {
+    opacity: var(--o);
+  }
+  50% {
+    transform: translate3d(1.2rem, -55vh, 0) rotate(8deg);
+  }
+  85% {
+    opacity: var(--o);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-0.6rem, -115vh, 0) rotate(-8deg);
+  }
+}

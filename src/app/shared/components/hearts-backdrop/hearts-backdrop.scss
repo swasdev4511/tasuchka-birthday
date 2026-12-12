@@ -11,25 +11,12 @@
   bottom: 0;
   opacity: 0;
   filter: blur(0.5px);
-  animation: rise linear infinite;
-}
-
-@keyframes rise {
-  0% {
-    opacity: 0;
-    transform: translateY(0) rotate(-10deg);
-  }
-  15% {
-    opacity: var(--o);
-  }
-  50% {
-    transform: translateY(-55vh) translateX(1.2rem) rotate(8deg);
-  }
-  85% {
-    opacity: var(--o);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-115vh) translateX(-0.6rem) rotate(-8deg);
-  }
+  will-change: transform, opacity;
+  // !important so the global prefers-reduced-motion rule (which freezes every animation to 0.01ms,
+  // leaving the hearts stuck on phones with "Reduce Motion" on) can't stop this gentle drift.
+  animation-name: heart-rise !important; // keyframes live in src/styles.scss (component keyframes get renamed, which breaks !important)
+  animation-timing-function: linear !important;
+  animation-iteration-count: infinite !important;
+  animation-duration: var(--d) !important;
+  animation-delay: var(--delay);
 }
