@@ -1,0 +1,13 @@
+<div class="hearts" aria-hidden="true">
+  @for (h of hearts; track h.id) {
+    <span
+      class="heart"
+      [style.left.%]="h.left"
+      [style.font-size.rem]="h.size"
+      [style.color]="h.color"
+      [style.--o]="h.opacity"
+      [style.animation-duration.s]="h.duration"
+      [style.animation-delay.s]="h.delay"
+    >♥</span>
+  }
+</div>

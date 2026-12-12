@@ -1,0 +1,172 @@
+<!-- The heart that gets hit (top right) -->
+<div class="target" #target>
+  <div class="target__body">
+    <span class="target__ring"></span>
+    <span class="target__flash"></span>
+    <svg class="heart" viewBox="0 0 32 29" focusable="false">
+      <defs>
+        <linearGradient id="cupidHeartFill" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff8fab" />
+          <stop offset="1" stop-color="#e11d5a" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M16 28.5C3 19 0 13 0 8.5 0 3.5 4 0 8.5 0c3.5 0 6.3 1.9 7.5 4.6C17.2 1.9 20 0 23.5 0 28 0 32 3.5 32 8.5c0 4.5-3 10.5-16 20Z"
+        fill="url(#cupidHeartFill)"
+      />
+      <path d="M7 6.5c1.5-1.5 3.5-1.8 5-.8" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <!-- Rose petals falling from the burst heart and settling into a heart on the ground -->
+  @for (p of petals(); track p.id) {
+    <span
+      class="petal"
+      [style.--tx.px]="p.tx"
+      [style.--ty.px]="p.ty"
+      [style.--s]="p.scale"
+      [style.--land.deg]="p.land"
+      [style.--d.s]="p.delay"
+    >
+      <span class="petal__shape"></span>
+    </span>
+  }
+</div>
+
+<!-- Cupid (bottom left) -->
+<div class="cupid">
+  <svg class="cupid__art" viewBox="0 0 140 150" focusable="false">
+    <defs>
+      <radialGradient id="cSkin" cx=".4" cy=".35" r=".75">
+        <stop offset="0" stop-color="#ffe9db" />
+        <stop offset=".6" stop-color="#ffd0b6" />
+        <stop offset="1" stop-color="#eeae90" />
+      </radialGradient>
+      <linearGradient id="cWing" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset=".6" stop-color="#ffe6ee" />
+        <stop offset="1" stop-color="#ffc3d5" />
+      </linearGradient>
+      <linearGradient id="cWingFar" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffeef3" />
+        <stop offset="1" stop-color="#f4adc3" />
+      </linearGradient>
+      <radialGradient id="cHair" cx=".4" cy=".3" r=".8">
+        <stop offset="0" stop-color="#ffd77a" />
+        <stop offset="1" stop-color="#d9942a" />
+      </radialGradient>
+      <linearGradient id="cCloth" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff8fab" />
+        <stop offset="1" stop-color="#ff4d79" />
+      </linearGradient>
+      <radialGradient id="cCloud" cx=".5" cy=".3" r=".8">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="1" stop-color="#f3c6d4" />
+      </radialGradient>
+    </defs>
+
+    <!-- cloud he sits on -->
+    <g fill="url(#cCloud)">
+      <ellipse cx="70" cy="136" rx="62" ry="12" />
+      <ellipse cx="36" cy="128" rx="26" ry="12" />
+      <ellipse cx="104" cy="129" rx="28" ry="12" />
+      <ellipse cx="70" cy="124" rx="30" ry="11" />
+    </g>
+
+    <!-- far wing (behind), then near wing: both flap from the shoulder -->
+    <g class="wing wing--far" transform="translate(14 -12) scale(.92)">
+      <path
+        d="M54 88C40 58 20 34 3 40 -2 42 1 52 9 58 2 62 3 72 13 74 8 80 12 90 24 90 22 97 31 102 42 98 49 96 53 93 54 88Z"
+        fill="url(#cWingFar)"
+      />
+    </g>
+
+    <!-- quiver behind the shoulder -->
+    <g transform="rotate(-24 50 80)">
+      <rect x="42" y="56" width="13" height="38" rx="3" fill="#b9774a" />
+      <rect x="42" y="56" width="13" height="5" rx="2" fill="#8a5330" />
+      <path d="M45 56 47 46 49 56ZM50 56 52.500 44 54.500 56Z" fill="#ff8fab" />
+    </g>
+
+    <g class="wing">
+      <path
+        d="M54 88C40 58 20 34 3 40 -2 42 1 52 9 58 2 62 3 72 13 74 8 80 12 90 24 90 22 97 31 102 42 98 49 96 53 93 54 88Z"
+        fill="url(#cWing)"
+        stroke="#ffc3d5"
+        stroke-width=".8"
+      />
+      <path d="M54 88 9 58M54 88 13 74M54 88 24 90M54 88 38 97" fill="none" stroke="#ffb8cc" stroke-width=".8" opacity=".75" />
+    </g>
+
+    <!-- legs -->
+    <ellipse cx="54" cy="122" rx="15" ry="8" fill="url(#cSkin)" transform="rotate(-6 54 122)" />
+    <ellipse cx="86" cy="124" rx="15" ry="8" fill="url(#cSkin)" transform="rotate(5 86 124)" />
+    <circle cx="40" cy="125" r="6" fill="url(#cSkin)" />
+    <circle cx="100" cy="127" r="6" fill="url(#cSkin)" />
+
+    <!-- body, strap and cloth -->
+    <ellipse cx="68" cy="100" rx="24" ry="27" fill="url(#cSkin)" />
+    <ellipse cx="62" cy="94" rx="9" ry="12" fill="#fff" opacity=".18" />
+    <path d="M54 80Q70 92 84 112" fill="none" stroke="#f6c177" stroke-width="3.200" stroke-linecap="round" />
+    <path d="M44 112Q68 128 92 112L90 120Q68 136 46 121Z" fill="url(#cCloth)" />
+    <path d="M52 119Q68 128 84 119" fill="none" stroke="#e03a69" stroke-width="1" opacity=".6" />
+
+    <!-- hair at the back, head, ear -->
+    <g fill="url(#cHair)">
+      <circle cx="50" cy="38" r="9" />
+      <circle cx="44" cy="50" r="7" />
+      <circle cx="60" cy="27" r="10" />
+    </g>
+    <circle cx="66" cy="48" r="22" fill="url(#cSkin)" />
+    <ellipse cx="45" cy="52" rx="3.500" ry="5" fill="#f0b093" />
+
+    <!-- hair on top and forehead curl -->
+    <g fill="url(#cHair)">
+      <circle cx="56" cy="30" r="8" />
+      <circle cx="68" cy="26" r="9" />
+      <circle cx="80" cy="30" r="8" />
+      <circle cx="87" cy="39" r="6" />
+    </g>
+    <g fill="#fff0b8" opacity=".6">
+      <circle cx="64" cy="22" r="2.200" />
+      <circle cx="76" cy="26" r="1.800" />
+    </g>
+
+    <!-- face -->
+    <path d="M62 43Q68 40 73 43M77 43Q82 40 87 43" fill="none" stroke="#c98a2e" stroke-width="1.500" stroke-linecap="round" />
+    <ellipse class="eye" cx="68" cy="50" rx="2.600" ry="3.400" fill="#3b1f2a" />
+    <ellipse class="eye eye--aim" cx="82" cy="50" rx="2.600" ry="3.400" fill="#3b1f2a" />
+    <circle cx="67.200" cy="48.800" r="1" fill="#fff" />
+    <circle cx="81.200" cy="48.800" r="1" fill="#fff" />
+    <circle cx="87" cy="55" r="2.400" fill="#f4b99d" />
+    <circle cx="79" cy="60" r="5" fill="#ff8fab" opacity=".45" />
+    <path d="M73 63Q79 67 84 62" fill="none" stroke="#b4505f" stroke-width="1.600" stroke-linecap="round" />
+
+    <!-- halo -->
+    <ellipse class="halo" cx="64" cy="13" rx="17" ry="4.500" fill="none" stroke="#ffd36b" stroke-width="2.400" />
+
+    <!-- arm holding the bow -->
+    <path d="M80 90Q102 92 112 64" fill="none" stroke="url(#cSkin)" stroke-width="9" stroke-linecap="round" />
+    <circle cx="112" cy="63" r="6.500" fill="url(#cSkin)" />
+  </svg>
+
+  <!-- Bow and arrow share one pivot, which is rotated to aim at the heart -->
+  <div class="pivot" #pivot>
+    <span class="trail"></span>
+    <svg class="bow" viewBox="0 0 40 64" focusable="false">
+      <path class="bow__string" d="M8 2L-10 32 8 62" />
+      <path d="M8 2Q36 32 8 62" fill="none" stroke="#f6c177" stroke-width="4" stroke-linecap="round" />
+      <path d="M8 2Q36 32 8 62" fill="none" stroke="#fff3c9" stroke-width="1" stroke-linecap="round" opacity=".6" />
+    </svg>
+    <svg class="arrow" viewBox="0 0 56 12" #arrow focusable="false">
+      <line x1="4" y1="6" x2="48" y2="6" stroke="#e8c28a" stroke-width="2" stroke-linecap="round" />
+      <path d="M46 1.500L56 6 46 10.500Z" fill="#ffd36b" />
+      <path d="M0 6L7 1.500 9 6 7 10.500Z" fill="#ff8fab" />
+    </svg>
+    <!-- the hand drawing the string back -->
+    <svg class="hand" viewBox="0 0 24 14" focusable="false">
+      <rect x="0" y="3" width="14" height="8" rx="4" fill="url(#cSkin)" />
+      <circle cx="17" cy="7" r="6" fill="url(#cSkin)" />
+    </svg>
+  </div>
+</div>

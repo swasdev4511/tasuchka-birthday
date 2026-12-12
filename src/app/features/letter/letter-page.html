@@ -1,0 +1,49 @@
+<main class="letter" [class.letter--reading]="stage() === 'reading'">
+  @if (stage() !== 'reading') {
+    <section class="intro" animate.leave="intro-out">
+      <h1 class="page-title">
+        <span>A letter for you,</span>
+        <span class="name-script">{{ config.recipientName }}</span>
+      </h1>
+
+      <button
+        type="button"
+        class="envelope"
+        [class.is-open]="stage() === 'opening'"
+        [disabled]="stage() !== 'closed'"
+        aria-label="Open the letter"
+        (click)="open()"
+      >
+        <span class="envelope__back"></span>
+        <span class="envelope__letter"></span>
+        <span class="envelope__front"></span>
+        <span class="envelope__flap"></span>
+        <span class="envelope__seal" aria-hidden="true">♥</span>
+      </button>
+    </section>
+  } @else {
+    <article #paper class="paper" animate.enter="paper-in" aria-label="Love letter" tabindex="0">
+      @for (p of paragraphs; track $index) {
+        @if (written()[$index]; as text) {
+          <p class="line line--{{ p.style }}" [class.is-writing]="$index === activeIndex() && !done()">{{ text }}</p>
+        }
+      }
+    </article>
+
+    <div class="actions">
+      @if (!done()) {
+        <button type="button" class="btn-ghost" (click)="skip()">
+          <span aria-hidden="true">⏭</span>
+          <span>Show it all</span>
+        </button>
+      } @else {
+        <div class="actions__done" animate.enter="paper-in">
+          <button type="button" class="btn-cta" (click)="makeAWish()">
+            <span>Загадай желание.</span>
+            <span aria-hidden="true">✨</span>
+          </button>
+        </div>
+      }
+    </div>
+  }
+</main>

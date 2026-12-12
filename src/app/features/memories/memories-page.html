@@ -1,0 +1,39 @@
+<main class="memories">
+  <header class="memories__head">
+    <h1 class="page-title">
+      <span>Мой любимый вид ❤️</span>
+      <span class="name-script">{{ config.recipientName }}</span>
+    </h1>
+    <p class="memories__sub">С каждой твоей фотографией расстояние между нами кажется чуточку меньше. ❤️</p>
+  </header>
+
+  <section class="gallery" aria-label="Photos of her">
+    @for (row of rows(); track $index) {
+      <div class="line">
+        <svg class="line__wire" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 2 Q50 78 100 2" />
+        </svg>
+
+        @for (photo of row; track photo.src) {
+          <figure
+            class="frame"
+            [style.margin-top.rem]="photo.drop"
+            [style.--tilt.deg]="photo.tilt"
+            [style.--delay.s]="photo.delay"
+          >
+            <span class="frame__peg" aria-hidden="true"></span>
+            <div class="frame__card">
+              <img class="frame__photo" [src]="photo.src" [alt]="photo.alt" draggable="false" />
+              <span class="frame__heart" aria-hidden="true">♥</span>
+            </div>
+          </figure>
+        }
+      </div>
+    }
+  </section>
+
+  <button type="button" class="btn-cta" (click)="next()">
+    <span aria-hidden="true">💌</span>
+    <span>Open the letter</span>
+  </button>
+</main>

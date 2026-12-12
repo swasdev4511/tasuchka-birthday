@@ -1,0 +1,265 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.letter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  min-height: 100dvh;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+
+  // While reading, the screen is exactly one viewport tall: the paper scrolls inside it
+  // and the button underneath always stays in view.
+  &--reading {
+    height: 100dvh;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.25rem 1.25rem;
+    overflow: hidden;
+  }
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.25rem;
+  animation: enter 0.8s var(--ease-out) both;
+
+}
+
+/* ---------- Envelope ---------- */
+.envelope {
+  --rose: #c2185b;
+  --rose-light: #e8517a;
+  position: relative;
+  width: min(22rem, 86vw);
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 1000px;
+  filter: drop-shadow(0 1.2rem 1.6rem rgb(0 0 0 / 45%));
+  animation: float 3.4s ease-in-out infinite;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:not(:disabled):hover {
+    transform: scale(1.03) rotate(-1deg);
+  }
+
+  > span {
+    position: absolute;
+    display: block;
+  }
+
+  &__back {
+    inset: 0;
+    border-radius: 0.6rem;
+    background: #9d1349;
+  }
+
+  // The letter waiting inside
+  &__letter {
+    inset: 9% 7% 7%;
+    z-index: 1;
+    border-radius: 0.3rem;
+    background:
+      repeating-linear-gradient(transparent 0 0.9rem, rgb(194 24 91 / 18%) 0.9rem 0.95rem),
+      #fff5f2;
+    transition: transform 1.1s var(--ease-out) 0.7s;
+  }
+
+  // Front pocket: everything except the V-shaped notch the flap closes over.
+  &__front {
+    inset: 0;
+    z-index: 2;
+    border-radius: 0.6rem;
+    background: linear-gradient(160deg, var(--rose-light), var(--rose));
+    clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  &__flap {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56%;
+    z-index: 3;
+    background: linear-gradient(180deg, #d63a68, var(--rose-light));
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition:
+      transform 0.8s var(--ease-out),
+      background 0.8s;
+  }
+
+  &__seal {
+    top: 56%;
+    left: 50%;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    width: 3.1rem;
+    height: 3.1rem;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff6b8b, #b0103f);
+    box-shadow: 0 0.2rem 0.6rem rgb(0 0 0 / 40%);
+    color: #fff;
+    font-size: 1.5rem;
+    transition: opacity 0.3s;
+  }
+
+  &.is-open {
+    animation: none;
+
+    .envelope__flap {
+      z-index: 0;
+      background: #9d1349;
+      transform: rotateX(180deg);
+    }
+
+    .envelope__seal {
+      opacity: 0;
+    }
+
+    .envelope__letter {
+      transform: translateY(-62%);
+    }
+  }
+}
+
+.intro-out {
+  animation: out 0.6s ease forwards;
+}
+
+/* ---------- Paper ---------- */
+.paper {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(194 24 91 / 45%) transparent;
+  padding: 2.5rem 2rem 2.75rem;
+  border-radius: 0.6rem;
+  background:
+    linear-gradient(90deg, transparent 2.6rem, rgb(194 24 91 / 22%) 2.6rem 2.65rem, transparent 2.65rem),
+    linear-gradient(#fff7f4, #ffeceb);
+  box-shadow:
+    0 1.5rem 3.5rem rgb(0 0 0 / 50%),
+    0 0 4rem rgb(255 77 121 / 20%);
+  color: #4a1d2c;
+  font-family: 'Caveat', 'Segoe Script', cursive;
+}
+
+.line {
+  margin: 0 0 1.15rem;
+  padding-left: 1.4rem;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: pre-wrap;
+
+  // Caveat (not the script face used for names) because it has Cyrillic letters
+  &--greeting {
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #c2185b;
+  }
+
+  &--closing {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #c2185b;
+  }
+
+  &--signature {
+    text-align: right;
+    font-size: 2.1rem;
+    font-weight: 600;
+  }
+
+  // The pen: a blinking caret after the text being written
+  &.is-writing::after {
+    content: '';
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 3px;
+    vertical-align: -0.15em;
+    background: #c2185b;
+    animation: blink 0.8s steps(1) infinite;
+  }
+}
+
+.actions {
+  flex: 0 0 auto;
+  min-height: 3.7rem;
+
+  &__done {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+  }
+}
+
+.paper-in {
+  animation: paper-in 0.9s var(--ease-out) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-0.6rem);
+  }
+}
+
+@keyframes out {
+  to {
+    opacity: 0;
+    transform: translateY(2rem) scale(0.9);
+  }
+}
+
+@keyframes paper-in {
+  from {
+    opacity: 0;
+    transform: translateY(3rem) scale(0.9);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .paper {
+    padding: 1.75rem 1.1rem 2rem;
+  }
+
+  .line {
+    padding-left: 0.4rem;
+    font-size: 1.55rem;
+  }
+}

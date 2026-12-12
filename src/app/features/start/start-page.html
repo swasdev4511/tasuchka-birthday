@@ -1,0 +1,19 @@
+<main class="start">
+  <app-cupid-scene />
+  <span class="start__glow start__glow--one" aria-hidden="true"></span>
+  <span class="start__glow start__glow--two" aria-hidden="true"></span>
+
+  <section class="start__content">
+    <span class="start__heart" aria-hidden="true">♥</span>
+    <p class="start__eyebrow">A little something for you</p>
+    <h1 class="start__title name-script">{{ config.recipientName }}</h1>
+    <p class="start__sub">I made something special, just for you</p>
+
+    <button type="button" class="btn-cta" (click)="start()">
+      <span>Start the surprise</span>
+      <svg class="start__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M8 5v14l11-7z" fill="currentColor" />
+      </svg>
+    </button>
+  </section>
+</main>

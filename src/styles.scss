@@ -1,1 +1,170 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global design tokens, reset and base styles */
+:root {
+  /* Romantic palette: deep wine, rose, blush and a touch of rose-gold */
+  --color-bg: #14060f;
+  --color-bg-glow: #4a1233;
+  --color-text: #fff1f4;
+  --color-text-muted: #e3bfcb;
+  --gradient-cta: linear-gradient(135deg, #e11d5a 0%, #ff5c8a 100%);
+  --shadow-cta: 0 10px 30px rgb(255 77 121 / 38%);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Inter Tight', var(--font-sans);
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-script: 'Great Vibes', 'Snell Roundhand', cursive;
+  --gradient-gold: linear-gradient(180deg, #ffe3ea 0%, #ff8fab 100%);
+  --gradient-name: linear-gradient(180deg, #ffd1dc 0%, #ff4d79 100%);
+  --color-surface: rgb(255 214 224 / 6%);
+  --color-border: rgb(255 190 210 / 16%);
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -5%, var(--color-bg-glow) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 115%, #3b0d2b 0%, transparent 55%),
+    var(--color-bg);
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Primary call-to-action pill, shared across screens */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2.25rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-cta);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: var(--shadow-cta);
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    filter 0.25s var(--ease-out);
+
+  &:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 14px 38px rgb(255 77 121 / 55%);
+    filter: brightness(1.06);
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+.page-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 7.5vw, 3.3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.page-title__name {
+  background: linear-gradient(180deg, #ffb3c6 0%, #ff6b8b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Secondary, low-emphasis pill */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s var(--ease-out);
+
+  &:hover {
+    background: rgb(255 255 255 / 9%);
+    transform: translateY(-1px);
+  }
+}
+
+/* The recipient's name: handwritten, larger and softly glowing */
+.name-script {
+  display: block;
+  padding: 0.05em 0.15em 0.12em;
+  font-family: var(--font-script);
+  font-size: 1.5em;
+  font-weight: 400;
+  line-height: 1.15;
+  background: var(--gradient-name);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 1rem rgb(255 77 121 / 50%));
+}
+
+/* Routed pages sit above the decorative hearts backdrop */
+router-outlet + * {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* Small phones: keep long (Cyrillic) button labels on fewer lines */
+@media (max-width: 430px) {
+  .btn-cta {
+    padding-inline: 1.5rem;
+    font-size: 1.02rem;
+  }
+}

@@ -1,0 +1,205 @@
+:host {
+  display: block;
+  // Everything inside is sized in em, so this scales the whole cake.
+  font-size: 1.25rem;
+}
+
+.cake {
+  --tower-h: 11.4em;
+  position: relative;
+  width: min(15em, 100%);
+  margin: 6.5em auto 0;
+
+  &__candle {
+    position: absolute;
+    top: 1.1em;
+    left: 50%;
+    z-index: 3;
+    translate: -50% -100%;
+    animation: fade-in 0.4s ease 1.5s both;
+
+    // Once extinguished, let the smoke rise and then clear the cake top.
+    &--gone {
+      animation: vanish 0.6s ease 1.8s forwards;
+    }
+  }
+
+  &__plate {
+    height: 1.1em;
+    margin: -0.55em -1.8em 0;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 30%, #f3f1ee, #c9c6c2);
+    box-shadow: 0 0.6em 1.2em rgb(0 0 0 / 45%);
+  }
+}
+
+.tower {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: var(--tower-h);
+}
+
+.tier {
+  --frosting: #f06a8d;
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  border-radius: 0.6em 0.6em 0.35em 0.35em;
+  background:
+    linear-gradient(transparent 62%, #fbe9cf 62% 76%, transparent 76%),
+    var(--body);
+  box-shadow: 0 0.35em 0.7em rgb(0 0 0 / 25%);
+
+  // Frosting cap with sprinkles
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1.05em;
+    border-radius: 0.6em 0.6em 0 0;
+    background:
+      radial-gradient(circle 0.2em at 14% 50%, #4cc9f0 96%, transparent),
+      radial-gradient(circle 0.2em at 38% 55%, #ffe066 96%, transparent),
+      radial-gradient(circle 0.2em at 62% 45%, #38d39f 96%, transparent),
+      radial-gradient(circle 0.2em at 86% 55%, #4cc9f0 96%, transparent),
+      var(--frosting);
+  }
+
+  // Scalloped drip
+  &::after {
+    content: '';
+    position: absolute;
+    top: 1.05em;
+    right: 0;
+    left: 0;
+    height: 0.7em;
+    background: radial-gradient(circle at 0.6em 0, var(--frosting) 0.6em, transparent 0.62em) 0 0 / 1.2em 0.7em repeat-x;
+  }
+
+  // Narrowest on top, widest at the bottom.
+  &--top {
+    --w: 9em;
+    --h: 3.4em;
+    --body: #f9c677;
+    --order: 2;
+  }
+
+  &--mid {
+    --w: 12em;
+    --h: 3.8em;
+    --body: #f4ae50;
+    --order: 1;
+  }
+
+  &--bottom {
+    --w: 15em;
+    --h: 4.2em;
+    --body: #e9983a;
+    --order: 0;
+  }
+}
+
+.whole {
+  position: relative;
+
+  // Tiers fall in one over another: bottom first, top last.
+  .tier {
+    animation: drop 0.7s cubic-bezier(0.34, 1.35, 0.5, 1) calc(var(--order) * 0.4s) both;
+  }
+}
+
+.cut-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 3;
+  width: 2px;
+  translate: -50% 0;
+  background: rgb(60 20 10 / 55%);
+}
+
+.slices {
+  position: relative;
+  height: var(--tower-h);
+}
+
+.slice {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s var(--ease-out);
+  animation: part 0.7s var(--ease-out) both;
+
+  &--left {
+    clip-path: inset(-1.5em 63% 0 0);
+    --tx: -0.55em;
+    --ty: 0em;
+    --rot: -2.5deg;
+  }
+
+  &--mid {
+    clip-path: inset(-1.5em 37% 0 37%);
+    --tx: 0em;
+    --ty: 0.5em;
+    --rot: 0deg;
+  }
+
+  &--right {
+    clip-path: inset(-1.5em 0 0 63%);
+    --tx: 0.55em;
+    --ty: 0em;
+    --rot: 2.5deg;
+  }
+}
+
+.cherry {
+  position: absolute;
+  top: -0.55em;
+  left: 50%;
+  z-index: 3;
+  width: 0.9em;
+  height: 0.9em;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff6b6b, #c1121f);
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes part {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot));
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-16em);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    font-size: 1.1rem;
+  }
+  .cake__plate {
+    margin-inline: -1.2em;
+  }
+}

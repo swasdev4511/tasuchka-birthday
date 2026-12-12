@@ -1,0 +1,14 @@
+<div class="confetti" aria-hidden="true">
+  @for (p of pieces; track p.id) {
+    <span
+      class="piece"
+      [style.left.%]="p.left"
+      [style.width.px]="p.size * 0.5"
+      [style.height.px]="p.size"
+      [style.background]="p.color"
+      [style.animation-delay.s]="p.delay"
+      [style.animation-duration.s]="p.duration"
+      [style.--rot.deg]="p.rotation"
+    ></span>
+  }
+</div>

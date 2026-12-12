@@ -1,0 +1,113 @@
+:host {
+  position: relative;
+  display: grid;
+  place-items: center;
+  --shard-count: 8;
+}
+
+.balloon {
+  position: relative;
+  width: 6rem;
+  height: 7.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50% 50% 48% 48% / 58% 58% 42% 42%;
+  background:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / 75%) 0 7%, transparent 22%),
+    radial-gradient(circle at 40% 35%, var(--balloon) 0%, var(--balloon) 45%, color-mix(in srgb, var(--balloon) 60%, #000) 100%);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--balloon) 30%, transparent);
+  cursor: pointer;
+  animation: float 3.2s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  transition: transform 0.2s var(--ease-out), filter 0.2s;
+
+  // Knot
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -0.45rem;
+    width: 0.7rem;
+    height: 0.55rem;
+    translate: -50% 0;
+    background: color-mix(in srgb, var(--balloon) 75%, #000);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  // String
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 1px;
+    height: 3.25rem;
+    margin-top: 0.1rem;
+    background: linear-gradient(rgb(255 255 255 / 55%), transparent);
+  }
+
+  &:hover {
+    filter: brightness(1.12);
+    scale: 1.06;
+  }
+
+  &:active {
+    scale: 0.94;
+  }
+}
+
+.word {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.word-in {
+  animation: word-in 0.55s var(--ease-out) both;
+}
+
+.burst {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.shard {
+  position: absolute;
+  width: 0.45rem;
+  height: 0.9rem;
+  border-radius: 0.2rem;
+  background: var(--balloon);
+  rotate: calc(var(--i) * 45deg);
+  animation: shard 0.6s ease-out forwards;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes shard {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-3.4rem);
+    opacity: 0;
+  }
+}

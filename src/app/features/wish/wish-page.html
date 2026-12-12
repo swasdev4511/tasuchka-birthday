@@ -1,0 +1,34 @@
+<app-confetti />
+
+<main class="wish">
+  <h1 class="wish__headline" [attr.aria-label]="headline[0].word + ' ' + headline[1].word">
+    @for (w of headline; track w.word) {
+      <span class="wish__word" aria-hidden="true">
+        @for (l of w.letters; track l.index) {
+          <span class="wish__letter" [style.--i]="l.index">{{ l.char }}</span>
+        }
+      </span>
+    }
+  </h1>
+
+  <p class="wish__name name-script">{{ config.recipientName }} <span class="wish__heart" aria-hidden="true">♥</span></p>
+
+  <figure class="card">
+    <span class="card__quote" aria-hidden="true">“</span>
+    <blockquote class="card__message">{{ config.message }}</blockquote>
+    <figcaption class="card__from">{{ config.signature }}</figcaption>
+  </figure>
+
+  <div class="wish__actions">
+    @if (!sound.melodyPlaying()) {
+      <button type="button" class="btn-cta replay" (click)="replaySong()">
+        <span aria-hidden="true">🎵</span>
+        <span>Replay the song</span>
+      </button>
+      <button type="button" class="btn-ghost replay" (click)="startOver()">
+        <span aria-hidden="true">↺</span>
+        <span>Start over</span>
+      </button>
+    }
+  </div>
+</main>

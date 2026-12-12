@@ -1,0 +1,122 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.start {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 2rem 1.5rem;
+  overflow: hidden;
+
+  &__glow {
+    position: absolute;
+    width: 30rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.3;
+    pointer-events: none;
+    animation: drift 14s ease-in-out infinite alternate;
+
+    &--one {
+      top: -10rem;
+      left: -8rem;
+      background: #ff4d79;
+    }
+
+    &--two {
+      right: -10rem;
+      bottom: -12rem;
+      background: #b5179e;
+      animation-delay: -7s;
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    animation: rise 0.9s var(--ease-out) both;
+  }
+
+  &__heart {
+    font-size: 2.5rem;
+    line-height: 1;
+    color: #ff4d79;
+    filter: drop-shadow(0 0 0.8rem rgb(255 77 121 / 70%));
+    animation: beat 1.4s ease-in-out infinite;
+  }
+
+  &__eyebrow {
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(4rem, 17vw, 8.5rem);
+  }
+
+  &__sub {
+    margin: 0 0 2.25rem;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+
+  &__icon {
+    transition: transform 0.25s var(--ease-out);
+  }
+}
+
+.btn-cta:hover .start__icon {
+  transform: translateX(3px);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.22);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(3rem, 2rem) scale(1.1);
+  }
+}
+
+/* Short phones: lift the content so the cupid never covers the button */
+@media (max-height: 720px) {
+  .start {
+    padding-bottom: 9.5rem;
+  }
+}

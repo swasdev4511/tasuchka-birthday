@@ -1,0 +1,76 @@
+<main class="cake-page">
+  @if (cake.isLit()) {
+    <h1 class="page-title">
+      <span>Загадай желание… и</span>
+      <span class="page-title__name">задуй свечу! 🕯️</span>
+    </h1>
+  } @else {
+    <h1 class="page-title">{{ cake.instruction() }}</h1>
+  }
+
+  <section class="stage" [class.stage--lit]="cake.isLit()">
+    <app-cake-view
+      [lit]="cake.isLit()"
+      [intensity]="meterFill()"
+      [cut]="cake.stage() === CakeStage.Cut"
+      [cutDrop]="cake.stage() === CakeStage.Cutting ? knifeDrop() : 0"
+    >
+      @if (!cake.isLit() && cake.stage() !== CakeStage.Cut) {
+        <app-knife
+          appCutDrag
+          [cutDragEnabled]="cake.canCut()"
+          [depth]="dragDepth"
+          [drop]="knifeDrop()"
+          [smooth]="!dragging()"
+          (dragProgress)="onDrag($event)"
+          (dragEnd)="onDragEnd($event)"
+        />
+      }
+    </app-cake-view>
+
+    @if (cake.stage() === CakeStage.Cut) {
+      <app-cut-celebration />
+    }
+  </section>
+
+  <div class="controls">
+    @switch (cake.stage()) {
+      @case (CakeStage.Lit) {
+        @if (isListening()) {
+          <div class="listen">
+            <p class="listen__label">Слушаю… подуй в микрофон. <span aria-hidden="true">🎤</span></p>
+            <div
+              class="meter"
+              role="meter"
+              aria-label="Microphone level"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              [attr.aria-valuenow]="(meterFill() * 100) | number: '1.0-0'"
+            >
+              <div class="meter__fill" [style.transform]="'scaleX(' + meterFill() + ')'"></div>
+            </div>
+          </div>
+        } @else if (blow.status() !== MicStatus.Requesting) {
+          <button type="button" class="btn-cta" (click)="startBlowing()">
+            <span>Задуй свечу через микрофон.</span>
+            <span aria-hidden="true">🎤</span>
+          </button>
+        }
+        <p class="status" role="status" aria-live="polite">{{ statusText() }}</p>
+      }
+      @case (CakeStage.Cut) {
+        <button type="button" class="btn-cta" (click)="openMemories()">
+          <span>Мой любимый вид</span>
+          <span aria-hidden="true">❤️</span>
+        </button>
+      }
+      @default {
+        <p class="status">Возьми нож и проведи им вниз, разрезая торт. 🔪</p>
+        <button type="button" class="btn-ghost" (click)="autoCut()" [disabled]="!cake.canCut()">
+          <span aria-hidden="true">✨</span>
+          <span>Cut it for me</span>
+        </button>
+      }
+    }
+  </div>
+</main>

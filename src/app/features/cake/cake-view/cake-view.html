@@ -1,0 +1,33 @@
+<!-- Three tiers, stacked narrowest (top) to widest (bottom). -->
+<ng-template #layers>
+  <div class="tower">
+    <div class="tier tier--top"></div>
+    <div class="tier tier--mid"></div>
+    <div class="tier tier--bottom"></div>
+  </div>
+</ng-template>
+
+<div class="cake" role="img" [attr.aria-label]="cut() ? 'A sliced birthday cake' : 'A birthday cake'">
+  @if (cut()) {
+    <div class="slices">
+      @for (s of slices; track s) {
+        <div class="slice slice--{{ s }}">
+          <ng-container *ngTemplateOutlet="layers" />
+          @if (s === 'mid') {
+            <span class="cherry"></span>
+          }
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="whole">
+      <ng-container *ngTemplateOutlet="layers" />
+      <app-candle class="cake__candle" [class.cake__candle--gone]="!lit()" [lit]="lit()" [intensity]="intensity()" />
+      @if (cutDrop() > 0) {
+        <span class="cut-line" [style.height.px]="cutDrop()"></span>
+      }
+    </div>
+  }
+  <div class="cake__plate"></div>
+  <ng-content />
+</div>

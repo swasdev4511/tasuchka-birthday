@@ -1,0 +1,464 @@
+:host {
+  --u: clamp(1.2px, 0.19vw, 2px); // one "unit" of cupid art; scales the whole scene
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Target heart (top right) ---------- */
+.target {
+  position: absolute;
+  top: 6%;
+  right: 7%;
+  width: clamp(5rem, 11vw, 8rem);
+  aspect-ratio: 32 / 29;
+
+  // Shake, burst and grow-back happen here; the heartbeat lives on the svg inside.
+  &__body {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 55%;
+    animation: hit var(--cycle) ease-in-out infinite;
+  }
+
+  &__ring,
+  &__flash {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    opacity: 0;
+  }
+
+  &__ring {
+    border: 3px solid #ff8fab;
+    animation: ring var(--cycle) ease-out infinite;
+  }
+
+  &__flash {
+    background: radial-gradient(circle, #fff 0%, rgb(255 190 210 / 70%) 35%, transparent 70%);
+    animation: flash var(--cycle) ease-out infinite;
+  }
+}
+
+.heart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 55%;
+  // A real "lub-dub": two quick beats, then a rest.
+  animation: beat 1.15s ease-in-out infinite;
+}
+
+/* ---------- Rose petals ---------- */
+.petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  filter: drop-shadow(0 1px 1.5px rgb(60 0 25 / 45%));
+  animation: petal-fall var(--cycle) linear var(--d) infinite;
+
+  &__shape {
+    position: absolute;
+    top: -12px;
+    left: -10px;
+    width: 20px;
+    height: 24px;
+    scale: var(--s);
+    background: linear-gradient(155deg, #fff4f7 0%, #ffd3e0 45%, #ffaec4 100%);
+    clip-path: path('M10 0C18 4 20 14 10 24C0 14 2 4 10 0Z');
+    animation: petal-sway var(--cycle) ease-in-out var(--d) infinite;
+  }
+
+  &:nth-of-type(3n) &__shape {
+    background: linear-gradient(155deg, #fff 0%, #ffe3ec 50%, #ffc2d4 100%);
+  }
+
+  &:nth-of-type(3n + 1) &__shape {
+    background: linear-gradient(155deg, #ffe9f0 0%, #ffc4d6 50%, #ff9bb8 100%);
+  }
+}
+
+/* ---------- Cupid (bottom left) ---------- */
+.cupid {
+  position: absolute;
+  bottom: 2%;
+  left: 1.5%;
+  width: calc(140 * var(--u));
+  height: calc(150 * var(--u));
+  animation: bob 4s ease-in-out infinite alternate;
+
+  &__art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    animation: recoil var(--cycle) ease-out infinite;
+  }
+}
+
+.wing {
+  transform-origin: 54px 88px;
+  animation: flap 1.5s ease-in-out infinite;
+
+  &--far {
+    animation-delay: -0.25s;
+  }
+}
+
+.halo {
+  filter: drop-shadow(0 0 3px #ffd36b);
+  animation: glow 2.2s ease-in-out infinite alternate;
+}
+
+.eye--aim {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: squint var(--cycle) ease-in-out infinite;
+}
+
+/* Bow, arrow and drawing hand hang off this point, rotated towards the heart */
+.pivot {
+  position: absolute;
+  left: 80%;
+  top: 42%;
+  width: 0;
+  height: 0;
+  rotate: var(--aim);
+}
+
+.bow {
+  position: absolute;
+  left: calc(-22 * var(--u));
+  top: calc(-32 * var(--u));
+  width: calc(40 * var(--u));
+  height: calc(64 * var(--u));
+  overflow: visible;
+
+  &__string {
+    fill: none;
+    stroke: #fff1f4;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform-origin: 8px 0;
+    animation: string var(--cycle) ease-in-out infinite;
+  }
+}
+
+.arrow {
+  position: absolute;
+  left: calc(-14 * var(--u));
+  top: calc(-6 * var(--u));
+  width: calc(56 * var(--u));
+  height: calc(12 * var(--u));
+  overflow: visible;
+  animation: arrow var(--cycle) ease-in-out infinite;
+}
+
+.hand {
+  position: absolute;
+  left: calc(-31 * var(--u));
+  top: calc(-7 * var(--u));
+  width: calc(24 * var(--u));
+  height: calc(14 * var(--u));
+  animation: hand var(--cycle) ease-in-out infinite;
+}
+
+// A glowing streak left behind by the flying arrow
+.trail {
+  position: absolute;
+  left: calc(-14 * var(--u));
+  top: calc(-1.5 * var(--u));
+  width: var(--dist);
+  height: calc(3 * var(--u));
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, rgb(255 170 200 / 90%));
+  box-shadow: 0 0 8px rgb(255 120 170 / 70%);
+  transform-origin: 0 50%;
+  opacity: 0;
+  animation: trail var(--cycle) linear infinite;
+}
+
+/* ---------- Timeline (percentages of one cycle) ----------
+   0-10  idle         10-30 pull back       30-32 aim
+   32-36 arrow flies  36-40 heart shakes    40    burst, petals start falling
+   44-88 heart gone   88-100 heart grows back, new arrow appears */
+@keyframes beat {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0.6rem rgb(255 77 121 / 45%));
+  }
+  12% {
+    transform: scale(1.14);
+    filter: drop-shadow(0 0 1.3rem rgb(255 77 121 / 85%));
+  }
+  22% {
+    transform: scale(1.02);
+  }
+  34% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 1.1rem rgb(255 77 121 / 75%));
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+
+@keyframes hit {
+  0%,
+  35% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  37% {
+    transform: translateX(-3px) rotate(-7deg);
+  }
+  38.5% {
+    transform: translateX(3px) rotate(7deg);
+  }
+  39.5% {
+    transform: scale(1.08);
+  }
+  41% {
+    opacity: 1;
+    transform: scale(1.45);
+  }
+  44% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+  45%,
+  88% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  94% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ring {
+  0%,
+  39.5% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  48%,
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+@keyframes flash {
+  0%,
+  35.5% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  36.5% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  41%,
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes string {
+  0%,
+  10% {
+    transform: scaleX(0);
+  }
+  30%,
+  32% {
+    transform: scaleX(1);
+  }
+  33.5% {
+    transform: scaleX(-0.18);
+  }
+  35%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes hand {
+  0%,
+  10% {
+    transform: translateX(0);
+  }
+  30%,
+  32% {
+    transform: translateX(calc(-18 * var(--u)));
+  }
+  33.5% {
+    transform: translateX(calc(2 * var(--u)));
+  }
+  35%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes arrow {
+  0%,
+  10% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  30%,
+  32% {
+    opacity: 1;
+    transform: translateX(calc(-18 * var(--u)));
+  }
+  36%,
+  39% {
+    opacity: 1;
+    transform: translateX(var(--dist));
+    animation-timing-function: ease-in;
+  }
+  40%,
+  91% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  96%,
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes trail {
+  0%,
+  31.9% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  32% {
+    opacity: 0.9;
+    transform: scaleX(0);
+  }
+  36% {
+    opacity: 0.9;
+    transform: scaleX(1);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+/* Each petal falls from the burst to its spot on the ground, then fades before the next shot. */
+@keyframes petal-fall {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  30%,
+  86% {
+    opacity: 1;
+    translate: var(--tx) var(--ty);
+  }
+  97%,
+  100% {
+    opacity: 0;
+    translate: var(--tx) var(--ty);
+  }
+}
+
+/* While falling, a petal flutters: it swings side to side and tumbles; once it lands it lies flat. */
+@keyframes petal-sway {
+  0% {
+    transform: perspective(220px) translateX(0) rotateZ(0deg) rotateX(0deg);
+  }
+  6% {
+    transform: perspective(220px) translateX(1.4rem) rotateZ(38deg) rotateX(65deg);
+  }
+  12% {
+    transform: perspective(220px) translateX(-1.2rem) rotateZ(-32deg) rotateX(-45deg);
+  }
+  18% {
+    transform: perspective(220px) translateX(0.9rem) rotateZ(26deg) rotateX(55deg);
+  }
+  24% {
+    transform: perspective(220px) translateX(-0.5rem) rotateZ(-14deg) rotateX(-30deg);
+  }
+  30%,
+  100% {
+    transform: perspective(220px) translateX(0) rotateZ(var(--land)) rotateX(58deg);
+  }
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(-0.4rem);
+  }
+}
+
+@keyframes recoil {
+  0%,
+  32% {
+    transform: translateX(0);
+  }
+  33.5% {
+    transform: translateX(calc(-4 * var(--u)));
+  }
+  38%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes flap {
+  0%,
+  100% {
+    transform: rotate(5deg);
+  }
+  45% {
+    transform: rotate(-15deg) scaleY(0.94);
+  }
+}
+
+@keyframes glow {
+  to {
+    opacity: 0.65;
+  }
+}
+
+@keyframes squint {
+  0%,
+  13% {
+    transform: scaleY(1);
+  }
+  18%,
+  34% {
+    transform: scaleY(0.12);
+  }
+  38%,
+  100% {
+    transform: scaleY(1);
+  }
+}

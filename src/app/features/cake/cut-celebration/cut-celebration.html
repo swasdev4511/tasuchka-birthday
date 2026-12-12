@@ -1,0 +1,11 @@
+<div class="sparks" aria-hidden="true">
+  @for (s of sparks; track $index) {
+    <span
+      class="spark"
+      [style.left.%]="s.x"
+      [style.top.%]="s.y"
+      [style.color]="s.color"
+      [style.--i]="$index"
+    >{{ s.glyph }}</span>
+  }
+</div>

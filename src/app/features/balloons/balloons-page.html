@@ -1,0 +1,30 @@
+<main class="balloons">
+  <h1 class="page-title">
+    <span>Лопай шарики,</span>
+    <span class="name-script">{{ config.recipientName }}! 🎈</span>
+  </h1>
+
+  <section class="board" aria-label="Balloons">
+    @for (balloon of balloons.balloons(); track balloon.id) {
+      <app-balloon-item [balloon]="balloon" (popped)="onPop($event)" />
+    }
+  </section>
+
+  <section class="secret" aria-live="polite">
+    <h2 class="secret__label">Secret message</h2>
+    <ol class="secret__slots">
+      @for (i of slots; track i) {
+        <li class="slot" [class.slot--filled]="balloons.revealedwords()[i]">
+          {{ balloons.revealedwords()[i] ?? '?' }}
+        </li>
+      }
+    </ol>
+  </section>
+
+  @if (balloons.allPopped()) {
+    <button type="button" class="btn-cta balloons__next" (click)="toCake()" animate.enter="next-in">
+      <span aria-hidden="true">🎂</span>
+      <span>Time for cake</span>
+    </button>
+  }
+</main>

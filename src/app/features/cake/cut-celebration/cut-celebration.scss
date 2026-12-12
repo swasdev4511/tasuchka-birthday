@@ -1,0 +1,31 @@
+:host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  font-size: 1.1rem;
+  opacity: 0;
+  animation:
+    pop 0.6s var(--ease-out) calc(var(--i) * 0.1s) forwards,
+    bob 2.4s ease-in-out calc(0.6s + var(--i) * 0.1s) infinite alternate;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.3);
+  }
+  to {
+    opacity: 0.9;
+    transform: none;
+  }
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(-0.5rem);
+  }
+}

@@ -1,0 +1,35 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  bottom: 0;
+  opacity: 0;
+  filter: blur(0.5px);
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(-10deg);
+  }
+  15% {
+    opacity: var(--o);
+  }
+  50% {
+    transform: translateY(-55vh) translateX(1.2rem) rotate(8deg);
+  }
+  85% {
+    opacity: var(--o);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-115vh) translateX(-0.6rem) rotate(-8deg);
+  }
+}

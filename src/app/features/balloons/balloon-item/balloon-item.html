@@ -1,0 +1,15 @@
+@if (balloon().isPopped) {
+  <div class="burst" aria-hidden="true">
+    @for (i of shards; track i) {
+      <span class="shard" [style.--i]="i"></span>
+    }
+  </div>
+  <span class="word" animate.enter="word-in">{{ balloon().word }}</span>
+} @else {
+  <button
+    class="balloon"
+    type="button"
+    (click)="pop()"
+    [attr.aria-label]="'Pop balloon ' + (balloon().id + 1)"
+  ></button>
+}

@@ -1,0 +1,142 @@
+:host {
+  position: relative;
+  display: block;
+  width: 1.1em;
+  height: 5.5em;
+}
+
+.stick {
+  position: absolute;
+  inset: 0.5em 0 0;
+  border-radius: 0.25em 0.25em 0.1em 0.1em;
+  background: repeating-linear-gradient(
+    -55deg,
+    #fff 0 0.45em,
+    #e8505b 0.45em 0.9em
+  );
+  box-shadow: inset -0.2em 0 0.3em rgb(0 0 0 / 15%);
+}
+
+.wick {
+  position: absolute;
+  top: 0.15em;
+  left: 50%;
+  width: 2px;
+  height: 0.45em;
+  translate: -50% 0;
+  background: #3a2a24;
+}
+
+.flame-wrap {
+  position: absolute;
+  bottom: calc(100% - 0.35em);
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: 0 100%;
+  // Blowing bends the whole flame away and squashes it.
+  transform: rotate(calc(var(--intensity, 0) * 32deg)) scaleY(calc(1 - var(--intensity, 0) * 0.35));
+  transition: transform 0.12s linear, opacity 0.5s ease;
+}
+
+.glow {
+  position: absolute;
+  bottom: -1em;
+  left: -4.5em;
+  width: 9em;
+  height: 9em;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 190 90 / 38%) 0%, transparent 65%);
+  animation: glow 2.4s ease-in-out infinite alternate;
+}
+
+.flame {
+  position: absolute;
+  bottom: 0;
+  left: -0.4em;
+  width: 0.8em;
+  height: 1.75em;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: linear-gradient(to top, #ff8a1f 0%, #ffc542 55%, #fff3b0 100%);
+  box-shadow: 0 0 1.2em 0.3em rgb(255 170 60 / 55%);
+  transform-origin: 50% 100%;
+  animation: flicker 0.9s ease-in-out infinite alternate;
+
+  .core {
+    position: absolute;
+    bottom: 0.1em;
+    left: 50%;
+    width: 0.38em;
+    height: 0.9em;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: rgb(70 120 255 / 55%);
+    filter: blur(1px);
+  }
+}
+
+:host(.is-out) {
+  .flame-wrap {
+    opacity: 0;
+    transform: scale(0.2);
+    transition-duration: 0.3s;
+  }
+}
+
+.smoke {
+  position: absolute;
+  bottom: calc(100% - 0.2em);
+  left: 50%;
+
+  span {
+    position: absolute;
+    left: -0.2em;
+    bottom: 0;
+    width: 0.4em;
+    height: 0.4em;
+    border-radius: 50%;
+    background: rgb(220 220 230 / 45%);
+    filter: blur(3px);
+    opacity: 0;
+    animation: smoke 2.2s ease-out forwards;
+
+    &:nth-child(2) {
+      animation-delay: 0.3s;
+      left: 0;
+    }
+    &:nth-child(3) {
+      animation-delay: 0.6s;
+      left: -0.4em;
+    }
+  }
+}
+
+@keyframes flicker {
+  0% {
+    transform: scale(1, 1) skewX(-3deg);
+  }
+  50% {
+    transform: scale(0.94, 1.08) skewX(3deg);
+  }
+  100% {
+    transform: scale(1.04, 0.95) skewX(-2deg);
+  }
+}
+
+@keyframes glow {
+  to {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes smoke {
+  0% {
+    opacity: 0.8;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0.6em, -4em) scale(3.5);
+  }
+}
