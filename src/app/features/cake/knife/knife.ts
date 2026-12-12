@@ -8,6 +8,7 @@ import { Component, input } from '@angular/core';
     '[style.transform]': '"translate(-50%, " + drop() + "px)"',
     '[class.is-smooth]': 'smooth()',
     '[class.is-disabled]': '!enabled()',
+    '[class.is-hinting]': 'enabled() && drop() === 0',
     role: 'img',
     'aria-label': 'Cake knife',
   },
