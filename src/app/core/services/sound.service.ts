@@ -12,20 +12,67 @@ export class SoundService {
     /** True from the moment a melody starts until its last note has finished (or it is stopped). */
     readonly melodyPlaying = signal(false);
 
+    /**
+     * Gestures that count as "user activation" for audio. On the first one anywhere on the site (e.g.
+     * tapping "Start the surprise") the audio context is created and unlocked, so it is already running
+     * by the time the first balloon pops instead of starting up (suspended) on that very tap.
+     */
+    private static readonly UNLOCK_EVENTS = ['pointerdown', 'touchend', 'mousedown', 'keydown', 'click'] as const;
+
+    private popBuffer: AudioBuffer | null = null;
+
+    constructor() {
+        if(typeof document === 'undefined') return;
+        const unlock = () => {
+            this.unlock();
+            if(this.context?.state === 'running') {
+                for(const type of SoundService.UNLOCK_EVENTS) document.removeEventListener(type, unlock, true);
+            }
+        };
+        for(const type of SoundService.UNLOCK_EVENTS) document.addEventListener(type, unlock, { capture: true, passive: true });
+    }
+
+    /**
+     * Creates and resumes the audio context inside a user gesture and plays a silent sample: the
+     * classic unlock needed by iOS Safari, and it also wakes the output device on desktop browsers so
+     * the very first real sound is not swallowed while the device starts up.
+     */
+    unlock() {
+        const ctx = this.audio();
+        if(!ctx) return;
+        const silent = ctx.createBuffer(1, 1, ctx.sampleRate);
+        const source = ctx.createBufferSource();
+        source.buffer = silent;
+        source.connect(ctx.destination);
+        source.start();
+    }
+
     pop() {
         const ctx = this.audio();
         if(!ctx) return;
 
+        const play = () => {
+            this.popBuffer ??= this.createPopBuffer(ctx);
+            const source = ctx.createBufferSource();
+            source.buffer = this.popBuffer;
+            source.connect(ctx.destination);
+            source.start(ctx.currentTime);
+        };
+
+        // A context that is still starting up (or was interrupted, e.g. by a phone call) would drop
+        // the sound: wait until it is actually running, then play.
+        if(ctx.state === 'running') play();
+        else void ctx.resume().then(play, () => { /* audio blocked: stay silent */ });
+    }
+
+    private createPopBuffer(ctx: AudioContext): AudioBuffer {
         const length = Math.floor(ctx.sampleRate * 0.12);
         const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
         const data = buffer.getChannelData(0);
         for(let i = 0; i < length; i++) {
             data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i/length, 4);
         }
-        const source = ctx.createBufferSource();
-        source.buffer = buffer;
-        source.connect(ctx.destination);
-        source.start();
+        return buffer;
     }
 
     /** Plays the melody `repeats` times back to back, replacing any melody still playing. */
@@ -119,9 +166,13 @@ export class SoundService {
 
     private audio() : AudioContext | null {
         if(typeof AudioContext === 'undefined') return null;
-        this.context ??= new AudioContext();
-        if(this.context.state === 'suspended') 
-            void this.context.resume();
-            return this.context;
+        if(!this.context) {
+            // iOS: play Web Audio even when the ring/silent switch is on silent (Safari 16.4+).
+            const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+            if(session) session.type = 'playback';
+            this.context = new AudioContext({ latencyHint: 'interactive' });
+        }
+        if(this.context.state !== 'running') void this.context.resume().catch(() => { /* needs a gesture */ });
+        return this.context;
     }
 }
