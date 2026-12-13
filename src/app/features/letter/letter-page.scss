@@ -210,9 +210,16 @@
 
   &__done {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
     gap: 0.9rem;
+  }
+
+  // Small, so the paper above keeps its room on the fixed-height reading screen.
+  &__bears {
+    flex: 0 0 auto;
+    width: 4.75rem;
+    margin: 0;
   }
 }
 

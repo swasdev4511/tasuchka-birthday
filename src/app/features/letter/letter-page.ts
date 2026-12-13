@@ -7,6 +7,7 @@ import {
   LOVE_LETTER,
 } from '../../core/constants';
 import { WishStep } from '../../core/enums';
+import { BearCouple } from '../../shared/components/bear-couple/bear-couple';
 import { WishFlowService } from '../../core/services/wish-flow.service';
 import { WISH_CONFIG } from '../../core/tokens/wish-config.token';
 
@@ -16,6 +17,7 @@ const AUTO_OPEN_DELAY_MS = 900;
 type Stage = 'closed' | 'opening' | 'reading';
 
 @Component({
+  imports: [BearCouple],
   selector: 'app-letter-page',
   styleUrl: './letter-page.scss',
   templateUrl: './letter-page.html',
