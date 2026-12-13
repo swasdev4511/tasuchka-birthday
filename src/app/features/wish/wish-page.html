@@ -19,6 +19,8 @@
     <figcaption class="card__from">{{ config.signature }}</figcaption>
   </figure>
 
+  <app-bear-couple class="wish__bears" mood="hug" />
+
   <div class="wish__actions">
     @if (!sound.melodyPlaying()) {
       <button type="button" class="btn-cta replay" (click)="replaySong()">

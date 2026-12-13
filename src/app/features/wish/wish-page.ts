@@ -3,13 +3,14 @@ import { HAPPY_BIRTHDAY_MELODY, HEADLINE_WORDS, MELODY_TEMPO } from '../../core/
 import { WishFlowService } from '../../core/services/wish-flow.service';
 import { SoundService } from '../../core/services/sound.service';
 import { WISH_CONFIG } from '../../core/tokens/wish-config.token';
+import { BearCouple } from '../../shared/components/bear-couple/bear-couple';
 import { Confetti } from './confetti/confetti';
 
 /** How many times the song plays on its own when the page opens. */
 const AUTO_PLAY_REPEATS = 2;
 
 @Component({
-  imports: [Confetti],
+  imports: [BearCouple, Confetti],
   selector: 'app-wish-page',
   styleUrl: './wish-page.scss',
   templateUrl: './wish-page.html',

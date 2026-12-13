@@ -137,3 +137,15 @@
     display: block;
   }
 }
+
+.start__bears {
+  display: none;
+  width: 8rem;
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  .start__bears {
+    display: block;
+  }
+}
