@@ -1,0 +1,116 @@
+:host {
+  position: relative;
+  display: none; // phones only, see the media query below
+  width: 7rem;
+  height: 3rem;
+  margin-bottom: 0.25rem;
+}
+
+.heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.9rem;
+  height: auto;
+  margin: -0.85rem 0 0 -0.95rem;
+  will-change: transform;
+
+  &--left {
+    animation: meet-left 6s ease-in-out infinite;
+  }
+
+  &--right {
+    animation: meet-right 6s ease-in-out infinite;
+  }
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: -1.3rem 0 0 -1.3rem;
+  border: 2px solid #ff8fab;
+  border-radius: 50%;
+  opacity: 0;
+  animation: pop 6s ease-out infinite;
+}
+
+// Apart -> drift together -> touch and pulse (the two hearts overlap as one) -> ease apart again.
+@keyframes meet-left {
+  0%,
+  8% {
+    transform: translateX(-2.6rem) rotate(-14deg) scale(0.9);
+  }
+  45% {
+    transform: translateX(-0.5rem) rotate(-6deg) scale(1);
+  }
+  55% {
+    transform: translateX(-0.5rem) rotate(-6deg) scale(1.25);
+  }
+  65%,
+  70% {
+    transform: translateX(-0.5rem) rotate(-6deg) scale(1);
+  }
+  100% {
+    transform: translateX(-2.6rem) rotate(-14deg) scale(0.9);
+  }
+}
+
+@keyframes meet-right {
+  0%,
+  8% {
+    transform: translateX(2.6rem) rotate(14deg) scale(0.9);
+  }
+  45% {
+    transform: translateX(0.5rem) rotate(6deg) scale(1);
+  }
+  55% {
+    transform: translateX(0.5rem) rotate(6deg) scale(1.25);
+  }
+  65%,
+  70% {
+    transform: translateX(0.5rem) rotate(6deg) scale(1);
+  }
+  100% {
+    transform: translateX(2.6rem) rotate(14deg) scale(0.9);
+  }
+}
+
+@keyframes pop {
+  0%,
+  50% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  56% {
+    opacity: 0.9;
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@media (max-width: 640px) {
+  :host {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart,
+  .ring {
+    animation: none;
+  }
+
+  .heart--left {
+    transform: translateX(-0.5rem) rotate(-6deg);
+  }
+
+  .heart--right {
+    transform: translateX(0.5rem) rotate(6deg);
+  }
+}
