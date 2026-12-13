@@ -1,143 +1,61 @@
 :host {
+  position: relative;
   display: block;
-  width: 9.5rem;
+  width: 11rem;
   margin-inline: auto;
 }
 
-.bears {
+.sticker {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
-}
-
-.bear {
-  transform-box: fill-box;
   transform-origin: 50% 100%;
   will-change: transform;
-
-  &--left {
-    animation: sway-left 3.6s ease-in-out infinite alternate;
-  }
-
-  &--right {
-    animation: sway-right 3.6s ease-in-out infinite alternate;
-  }
+  user-select: none;
+  animation: sway 3.6s ease-in-out infinite alternate;
 }
 
-.eye {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: blink 4.5s infinite;
-}
-
+// A little heart drifts up from the top of the sticker.
 .love {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #ff4d79;
   opacity: 0;
   animation: float-heart 3.6s ease-out infinite;
 }
 
-// Hugging: the bears lean in and overlap a little.
-:host(.mood-hug) .bear--left {
-  animation-name: hug-left;
-}
-
-:host(.mood-hug) .bear--right {
-  animation-name: hug-right;
-}
-
-// Cheering: bounce, out of step.
-:host(.mood-cheer) .bear--left {
-  animation: bounce 0.9s ease-in-out infinite;
-}
-
-:host(.mood-cheer) .bear--right {
-  animation: bounce 0.9s ease-in-out -0.45s infinite;
-}
-
-@keyframes sway-left {
-  to {
-    transform: rotate(4deg) translateX(2px);
-  }
-}
-
-@keyframes sway-right {
-  to {
-    transform: rotate(-4deg) translateX(-2px);
-  }
-}
-
-@keyframes hug-left {
+@keyframes sway {
   from {
-    transform: translateX(6px) rotate(3deg);
+    transform: rotate(-2.5deg);
   }
   to {
-    transform: translateX(10px) rotate(7deg) scale(1.03);
-  }
-}
-
-@keyframes hug-right {
-  from {
-    transform: translateX(-6px) rotate(-3deg);
-  }
-  to {
-    transform: translateX(-10px) rotate(-7deg) scale(1.03);
-  }
-}
-
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(0) scale(1, 1);
-  }
-  45% {
-    transform: translateY(-9px) scale(0.97, 1.04);
-  }
-  75% {
-    transform: translateY(0) scale(1.04, 0.95);
-  }
-}
-
-@keyframes blink {
-  0%,
-  92%,
-  100% {
-    transform: scaleY(1);
-  }
-  96% {
-    transform: scaleY(0.1);
+    transform: rotate(2.5deg) translateY(-3px);
   }
 }
 
 @keyframes float-heart {
   0%,
-  20% {
+  25% {
     opacity: 0;
-    transform: translateY(14px) scale(0.5);
+    transform: translate(-50%, 6px) scale(0.5);
   }
-  40% {
+  45% {
     opacity: 1;
-    transform: translateY(0) scale(1.1);
-  }
-  60% {
-    transform: translateY(-4px) scale(1);
+    transform: translate(-50%, -6px) scale(1.15);
   }
   90%,
   100% {
     opacity: 0;
-    transform: translateY(-20px) scale(0.9);
+    transform: translate(-50%, -26px) scale(0.9);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bear,
-  .eye,
+  .sticker,
   .love {
-    animation: none !important;
-  }
-
-  .love {
-    opacity: 1;
+    animation: none;
   }
 }

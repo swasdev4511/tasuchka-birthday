@@ -1,17 +1,14 @@
 import { Component, input } from '@angular/core';
 
-export type BearMood = 'idle' | 'hug' | 'cheer';
+export type BearSticker = 'flower' | 'birthday';
 
-/**
- * A little couple of round, blushing cartoon bears (original artwork, drawn as inline SVG).
- * CSS-only animation (transform + opacity): they sway, blink and float a heart between them.
- */
+/** A cute bear-couple sticker (image in public/stickers) that sways gently while a heart floats up. */
 @Component({
   selector: 'app-bear-couple',
   styleUrl: './bear-couple.scss',
   templateUrl: './bear-couple.html',
-  host: { '[class]': '"mood-" + mood()', 'aria-hidden': 'true' },
+  host: { 'aria-hidden': 'true' },
 })
 export class BearCouple {
-  readonly mood = input<BearMood>('idle');
+  readonly sticker = input<BearSticker>('flower');
 }
