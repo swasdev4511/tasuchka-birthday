@@ -122,7 +122,8 @@
 }
 
 /* Phones: the full cupid scene is too heavy, so show drifting petals instead */
-.start__petals {
+.start__petals,
+.start__fireflies {
   display: none;
 }
 
@@ -131,7 +132,8 @@
     display: none;
   }
 
-  .start__petals {
+  .start__petals,
+  .start__fireflies {
     display: block;
   }
 }

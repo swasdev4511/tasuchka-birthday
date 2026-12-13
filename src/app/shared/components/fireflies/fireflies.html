@@ -1,0 +1,16 @@
+@for (f of flies; track f.id) {
+  <span
+    class="fly"
+    [style.left.%]="f.left"
+    [style.top.%]="f.top"
+    [style.--size.rem]="f.size"
+    [style.--drift.s]="f.drift"
+    [style.--glow.s]="f.glow"
+    [style.--dd.s]="f.driftDelay"
+    [style.--gd.s]="f.glowDelay"
+    [style.--dx.px]="f.dx"
+    [style.--dy.px]="f.dy"
+  >
+    <span class="fly__glow"></span>
+  </span>
+}
