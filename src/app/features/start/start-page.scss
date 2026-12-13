@@ -120,3 +120,18 @@
     padding-bottom: 9.5rem;
   }
 }
+
+/* Phones: the full cupid scene is too heavy, so show drifting petals instead */
+.start__petals {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .start__cupid {
+    display: none;
+  }
+
+  .start__petals {
+    display: block;
+  }
+}

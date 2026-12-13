@@ -1,0 +1,43 @@
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  width: 16px;
+  height: 20px;
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(155deg, #fff4f7 0%, #ffc4d6 55%, #ff9bb8 100%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: fall var(--dur) linear var(--delay) infinite;
+}
+
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0) scale(var(--s));
+  }
+  10%,
+  85% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(var(--sway), 55dvh, 0) rotate(calc(var(--spin) / 2)) scale(var(--s));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--sway) * -0.6), 110dvh, 0) rotate(var(--spin)) scale(var(--s));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal {
+    animation: none;
+  }
+}

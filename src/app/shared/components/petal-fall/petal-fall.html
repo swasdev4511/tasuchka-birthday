@@ -1,0 +1,11 @@
+@for (p of petals; track p.id) {
+  <span
+    class="petal"
+    [style.left.%]="p.left"
+    [style.--s]="p.scale"
+    [style.--dur.s]="p.duration"
+    [style.--delay.s]="p.delay"
+    [style.--sway.px]="p.sway"
+    [style.--spin.deg]="p.spin"
+  ></span>
+}
